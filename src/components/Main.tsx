@@ -6,17 +6,21 @@ import {navItems} from "../utils/constants.ts";
 import {Route, Routes} from "react-router";
 import ErrorPage from "./ErrorPage.tsx";
 
-const Main = () => {
+type MainProps = {
+    setHeroName: (name: string) => void;
+};
+
+const Main = ({ setHeroName }: MainProps) => {
 
     return (
         <Routes>
-            {[`/`, `${navItems[0]}`].map((path) => <Route key={path} path={path} element={<Home/>}/>)}
-            <Route path={`/${navItems[1]}`} element={<AboutMe/>}/>
+            {[`/`, `/${navItems[0]}`].map(path => <Route key={path} path={path} element={<Home/>}/>)}
+            {[`/${navItems[1]}`, `/${navItems[1]}/:heroId/`].map(path => <Route key={path} path={path} element={<AboutMe setHeroName={setHeroName}/>}/>)}
             <Route path={`/${navItems[2]}`} element={<StarWars/>}/>
             <Route path={`/${navItems[3]}`} element={<Contact/>}/>
-       <Route path={'*'} element={<ErrorPage/>}></Route>
-        </Routes>)
-
+            <Route path={'*'} element={<ErrorPage/>}/>
+        </Routes>
+    )
 }
 
 export default Main;
